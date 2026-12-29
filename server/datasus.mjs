@@ -675,15 +675,22 @@ export function extractBdsiaPackage(exePath) {
   // Fatia somente o payload 7z embutido; NUNCA executa o binario .exe
   fs.writeFileSync(archivePath, buf.subarray(sigOffset));
 
-  const tarBin = process.platform === "win32" ? "tar.exe" : "tar";
+  // const tarBin = process.platform === "win32" ? "tar.exe" : "tar";
+  const sevenZipBin = "7zz";
   try {
-    execFileSync(tarBin, ["-xf", archivePath, "-C", extractDir], {
+    // execFileSync(tarBin, ["-xf", archivePath, "-C", extractDir], {
+    //   stdio: "pipe",
+    //   timeout: 60000,
+    // });
+    execFileSync(sevenZipBin, ["x", archivePath, `-o${extractDir}`, "-y"], {
       stdio: "pipe",
       timeout: 60000,
     });
   } catch (err) {
+    const detalhe = err.stderr?.toString().trim() || err.message;
     fs.rmSync(tmpRoot, { recursive: true, force: true });
-    throw new Error(`Falha ao extrair payload 7z com ${tarBin}: ${err.message}`);
+    // throw new Error(`Falha ao extrair payload 7z com ${tarBin}: ${err.message}`);
+    throw new Error(`Falha ao extrair payload 7z com ${sevenZipBin}: ${detalhe}`);
   }
 
   const files = fs.readdirSync(extractDir).sort();
@@ -702,6 +709,7 @@ export function extractBdsiaPackage(exePath) {
     },
   };
 }
+
 
 export function parseDbfHeader(buf) {
   if (!buf || buf.length < 32) {

@@ -19,6 +19,7 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/public ./public
 # Roda sem root: se alguem achar uma falha no Node, nao vira dono do servidor.
 RUN mkdir -p /app/data && chown -R node:node /app/data
+RUN apk add --no-cache 7zip
 USER node
 EXPOSE 4320
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
