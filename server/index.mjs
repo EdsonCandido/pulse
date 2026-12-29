@@ -6,6 +6,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import cors from "cors";
 import express from "express";
+
+import compression from "compression";
+import morgan from 'morgan';
+
 import { createActiveClinicMiddleware, createAuthRouter, createRateLimiter, createRequireAuth, hardenInstallation } from "./auth.mjs";
 import { createClinicalRedactor, createFilaRouter } from "./fila.mjs";
 import { backfillClinicMembers, getDb, openDatabase } from "./db.mjs";
@@ -29,6 +33,7 @@ import {
   isDemoEnabled,
   securityHeaders,
 } from "./security.mjs";
+
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, "..");
@@ -64,6 +69,8 @@ export function createApp({
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", getTrustProxySetting());
+  app.use(compression({ level: 8 }));
+  app.use(morgan(':method :url :status :res[content-length] - :response-time ms') )
 
   app.use(securityHeaders);
 

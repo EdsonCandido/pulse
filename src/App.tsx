@@ -78,9 +78,6 @@ const AdminAtendimentos = lazy(() =>
   import("./pages/AdminAtendimentos").then((m) => ({ default: m.AdminAtendimentos })),
 );
 const AdminIa = lazy(() => import("./pages/AdminIa").then((m) => ({ default: m.AdminIa })));
-const AdminPedagio = lazy(() =>
-  import("./pages/AdminPedagio").then((m) => ({ default: m.AdminPedagio })),
-);
 
 const THEME_STORAGE_KEY = "pulso_theme";
 /** "Fazer depois" vale até fechar a aba: no próximo acesso o assistente volta, até terminar. */
@@ -166,6 +163,7 @@ export const App: React.FC = () => {
     [adminCtx?.clinic?.id, route],
   );
   useEffect(() => {
+    console.log(`${JSON.stringify(route)}`)
     if (route.kind !== "admin" || !adminCtx || !accesses.includes(space)) return;
     if (SPACES[space].sections.includes(route.section)) return;
     const other = accesses.find((a) => SPACES[a].sections.includes(route.section));
@@ -553,7 +551,6 @@ export const App: React.FC = () => {
           {route.section === "perfil" && <MeuPerfil theme={theme} onToggleTheme={toggleTheme} onSaved={refreshActive} />}
           {route.section === "conversas" && <AdminConversas context={adminCtx} />}
           {route.section === "configuracoes" && <AdminConexoes context={adminCtx} />}
-          {route.section === "pedagio" && <AdminPedagio />}
           {route.section === "ia" && <AdminIa />}
           {route.section === "servicos" && <AdminServicos context={adminCtx} />}
           {route.section === "relatorios" && <AdminRelatorios context={adminCtx} />}

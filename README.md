@@ -1,13 +1,5 @@
 <p align="center"><a href="#bugs-e-prs"><img src="https://img.shields.io/badge/%F0%9F%90%9E%20Bugs%20e%20PRs-leia%20antes%20de%20abrir-ef4444?style=for-the-badge" alt="Bugs e PRs: leia antes de abrir"></a></p>
 
-> [!IMPORTANT]
-> **Atualização grande (09/12/2026).** Se você baixou o Pulso antes e o `git pull` der erro, rode uma vez dentro da pasta:
-> ```
-> git fetch origin
-> git reset --hard origin/main
-> ```
-> Atenção: isso descarta alterações que você tenha feito no código. Depois disso o `git pull` volta a funcionar normalmente.
-
 > [!WARNING]
 > **Versão beta.** O Pulso ainda está em teste. Use com dados de demonstração e não cadastre pacientes reais até as validações terminarem. O arquivo do BPA é gerado no formato do BPA Magnético, mas confira cada remessa no BPA Magnético antes de enviar à secretaria.
 
@@ -38,14 +30,6 @@ Agenda com sinal no Pix, recepção com caixa, prontuário com corpo, coração 
 <img src=".github/readme/pulso-x.jpg" alt="Pulso: sistema para clínicas, grátis e de código aberto" width="100%" />
 
 </div>
-
-## 🚧 Pedágio
-
-O Pulso é grátis. O pedágio não custa nada, só faz isso aqui antes de instalar:
-
-- [ ] [Seguir o @mongarde no X](https://x.com/mongarde)
-- [ ] [Visitar o deidegraca.com.br](https://deidegraca.com.br)
-- [ ] ⭐ Dar uma estrela aqui no Pulso
 
 ## Instalação rápida
 

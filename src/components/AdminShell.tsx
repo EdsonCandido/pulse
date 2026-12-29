@@ -174,13 +174,6 @@ const ALL_NAV_ITEMS: NavDef[] = [
     icon: Building2,
   },
   {
-    id: "pedagio",
-    label: "Pedágio",
-    shortDesc: "Siga no X, entre no site e, se ajudou, um cafezinho",
-    group: "crescimento",
-    icon: HeartHandshake,
-  },
-  {
     id: "consulta",
     label: "Consulta SUS",
     shortDesc: "CID-10, procedimentos SIGTAP e se o SUS aceita",

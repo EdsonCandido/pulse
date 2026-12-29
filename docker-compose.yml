@@ -1,0 +1,22 @@
+services:
+  pulso:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pulso
+    container_name: pulso
+    restart: unless-stopped
+    ports:
+      - "4320:4320"
+    volumes:
+      - pulso-data:/app/data
+    networks:
+      - proxy
+
+volumes:
+  pulso-data:
+    name: pulso-data
+
+networks:
+  proxy:
+    external: true
