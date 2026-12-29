@@ -6,10 +6,16 @@ services:
     image: pulso
     container_name: pulso
     restart: unless-stopped
+
+    env_file:
+      - .env
+
     ports:
       - "4320:4320"
+
     volumes:
       - pulso-data:/app/data
+
     networks:
       - proxy
 
